@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>世界の武器ガチャ</title>
+  <style>
+    body {
+      font-family: "Noto Sans JP", sans-serif;
+      background-color: #f0f2f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      color: #222;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+      text-align: center;
+      width: 320px;
+      max-width: 90vw;
+    }
+    img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    p {
+      color: #333;
+      font-size: 0.95rem;
+    }
+    button {
+      background-color: #2b6cb0;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background-color: #2c5282;
+    }
+    #result {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>世界の武器ガチャ</h1>
+
+  <!-- ガチャ初期画面 -->
+  <div id="start" class="card">
+    <p>「武器を召喚」ボタンを押してランダムに武器を引こう！</p>
+    <button id="summonBtn">武器を召喚</button>
+  </div>
+
+  <!-- 結果画面 -->
+  <div id="result" class="card">
+    <img id="weaponImg" src="" alt="武器画像">
+    <p id="weaponText"></p>
+    <button id="backBtn">戻る</button>
+  </div>
+
+  <script>
+    // 武器データ一覧（ここに任意の画像URLと説明を入れてください）
+    const weapons = [
+      {
+        img: "https://upload.wikimedia.org/wikipedia/commons/7/7d/Katana_3.jpg",
+        text: "日本刀（Katana）— 日本の伝統的な刀。折れにくく、美しい反りが特徴。"
+      },
+      {
+        img: "https://upload.wikimedia.org/wikipedia/commons/0/0c/AK-47_type_II_noBG.png",
+        text: "AK-47 — 世界で最も広く使われる自動小銃。堅牢で信頼性が高い。"
+      },
+      {
+        img: "https://upload.wikimedia.org/wikipedia/commons/5/5b/Roman_gladius.jpg",
+        text: "グラディウス — 古代ローマ軍兵士が使った短剣。近接戦闘に最適。"
+      },
+      {
+        img: "https://upload.wikimedia.org/wikipedia/commons/8/8f/Medieval_longbow.jpg",
+        text: "ロングボウ — 中世イングランドの弓。長距離攻撃に優れる。"
+      },
+      {
+        img: "https://upload.wikimedia.org/wikipedia/commons/6/65/Viking_axe.jpg",
+        text: "ヴァイキングアックス — 北欧の戦士たちが用いた戦斧。強力な破壊力を誇る。"
+      }
+    ];
+
+    // 要素取得
+    const startScreen = document.getElementById('start');
+    const resultScreen = document.getElementById('result');
+    const summonBtn = document.getElementById('summonBtn');
+    const backBtn = document.getElementById('backBtn');
+    const weaponImg = document.getElementById('weaponImg');
+    const weaponText = document.getElementById('weaponText');
+
+    // ランダム表示処理
+    summonBtn.addEventListener('click', () => {
+      const random = weapons[Math.floor(Math.random() * weapons.length)];
+      weaponImg.src = random.img;
+      weaponText.textContent = random.text;
+
+      // 画面切り替え
+      startScreen.style.display = "none";
+      resultScreen.style.display = "flex";
+    });
+
+    // 戻るボタン処理
+    backBtn.addEventListener('click', () => {
+      resultScreen.style.display = "none";
+      startScreen.style.display = "block";
+    });
+  </script>
+</body>
+</html>
